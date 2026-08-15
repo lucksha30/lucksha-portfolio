@@ -3,77 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucksha R | Portfolio</title>
+
+    <title>Lucksha | Portfolio</title>
 
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #222;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
         header {
             background: #111827;
             color: white;
-            padding: 25px;
-            text-align: center;
+            padding: 18px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         nav {
-            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        nav a {
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
             color: white;
             text-decoration: none;
-            margin: 0 12px;
+            font-size: 15px;
         }
 
+        nav ul li a:hover {
+            color: #60a5fa;
+        }
+
+        /* Hero */
         .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 80px 20px;
-            background: white;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #eef2ff, #ffffff);
         }
 
-        .hero h1 {
-            font-size: 45px;
-            margin-bottom: 10px;
-        }
-
-        .hero p {
-            font-size: 20px;
-            color: #555;
-        }
-
-        section {
-            max-width: 900px;
-            margin: auto;
-            padding: 50px 20px;
-        }
-
-        h2 {
+        .hero-content h1 {
+            font-size: 55px;
             color: #111827;
-            font-size: 30px;
+            margin-bottom: 15px;
         }
 
-        .skills span {
+        .hero-content h2 {
+            font-size: 25px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            max-width: 700px;
+            margin: auto;
+            color: #4b5563;
+            font-size: 18px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
             display: inline-block;
-            background: #111827;
-            color: white;
-            padding: 10px 15px;
+            padding: 12px 25px;
             margin: 5px;
-            border-radius: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #2563eb;
+            color: white;
         }
 
-        .project {
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 45px;
+            color: #111827;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            margin: 12px auto;
+            border-radius: 5px;
+        }
+
+        /* About */
+        .about-box {
             background: white;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            font-size: 17px;
         }
 
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card h4 {
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .card p {
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            margin: 3px;
+        }
+
+        /* Education */
+        .education-box {
+            background: white;
+            padding: 35px;
+            border-left: 5px solid #2563eb;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .education-box h3 {
+            color: #2563eb;
+            font-size: 22px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        .contact a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer */
         footer {
             background: #111827;
             color: white;
@@ -81,102 +251,428 @@
             padding: 25px;
         }
 
-        .button {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 22px;
-            background: #111827;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
+        /* Mobile */
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 60px 18px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<!-- Navigation -->
 <header>
-    <h2>Lucksha R</h2>
-
     <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+        <div class="logo">Lucksha</div>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#internships">Internships</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 </header>
 
-<div class="hero">
-    <h1>Hi, I'm Lucksha 👋</h1>
-    <p>ECE Student | Aspiring Data Analyst | Future Data Engineer</p>
-    <a class="button" href="#contact">Contact Me</a>
-</div>
 
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Hi, I'm Lucksha 👋</h1>
+
+        <h2>
+            ECE Student | Data Analytics Enthusiast | Aspiring Data Engineer
+        </h2>
+
+        <p>
+            Passionate about technology, data analytics, programming,
+            and solving real-world problems through innovative solutions.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn"
+               href="https://www.linkedin.com/in/lucksharajan"
+               target="_blank">
+                LinkedIn
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://github.com/lucksha30/"
+               target="_blank">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
 <section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am an Electronics and Communication Engineering student
-        with a strong interest in Data Analytics, Python, SQL and
-        data visualization. I enjoy learning new technologies and
-        solving real-world problems using data.
-    </p>
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+
+        <p>
+            I am a third-year Electronics and Communication Engineering
+            student at SNS College of Technology with a strong interest
+            in Data Analytics, programming, and emerging technologies.
+            I enjoy learning how data can be transformed into meaningful
+            insights and practical solutions. I have developed skills in
+            Python, SQL, Power BI, data visualization, and basic artificial
+            intelligence concepts. Through internships and academic
+            projects, I have gained hands-on experience in electronics,
+            Python programming, automation, and data analytics. I am a
+            curious and motivated learner who enjoys solving problems,
+            exploring new technologies, and continuously improving my
+            technical skills. My goal is to begin my career in Data
+            Analytics and grow into a skilled Data Engineer.
+        </p>
+
+    </div>
+
 </section>
 
+
+<!-- Skills -->
 <section id="skills">
-    <h2>Skills</h2>
 
-    <div class="skills">
-        <span>Python</span>
-        <span>SQL</span>
-        <span>Power BI</span>
-        <span>Data Analytics</span>
-        <span>AI & ML</span>
-        <span>Data Visualization</span>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill">Python</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Power BI</div>
+        <div class="skill">Data Analytics</div>
+        <div class="skill">Data Visualization</div>
+        <div class="skill">AI & ML</div>
+        <div class="skill">Problem Solving</div>
+
     </div>
+
 </section>
 
+
+<!-- Internships -->
+<section id="internships">
+
+    <h2 class="section-title">Internships</h2>
+
+    <div class="cards">
+
+
+        <!-- Salzer -->
+        <div class="card">
+
+            <h3>Salzer Electronics</h3>
+
+            <h4>Electronics Internship</h4>
+
+            <p><strong>Duration:</strong> 15 Days</p>
+
+            <p>
+                Gained practical exposure to electronics equipment and
+                manufacturing processes. Learned about switch manufacturing,
+                wire manufacturing, and the important role these products
+                play in electrical and electronic applications.
+            </p>
+
+            <span class="tag">Electronics</span>
+            <span class="tag">Manufacturing</span>
+            <span class="tag">Switch Manufacturing</span>
+            <span class="tag">Wire Manufacturing</span>
+
+        </div>
+
+
+        <!-- CodeAlpha -->
+        <div class="card">
+
+            <h3>CodeAlpha</h3>
+
+            <h4>Python Development Internship</h4>
+
+            <p><strong>Duration:</strong> 1 Month</p>
+
+            <p>
+                Completed practical Python development tasks during the
+                internship. Developed a Hangman game, basic chatbot,
+                and automation script. Wrote the programs, executed and
+                tested the code, and successfully completed the assigned
+                internship tasks.
+            </p>
+
+            <span class="tag">Python</span>
+            <span class="tag">Hangman</span>
+            <span class="tag">Chatbot</span>
+            <span class="tag">Automation</span>
+
+        </div>
+
+
+        <!-- Ether Services -->
+        <div class="card">
+
+            <h3>Ether Services</h3>
+
+            <h4>Data Analytics Internship</h4>
+
+            <p><strong>Duration:</strong> 1 Month</p>
+
+            <p>
+                Gained hands-on experience in Data Analytics through
+                practical project work. Worked on User Journal Funnel
+                Analysis and learned how to analyze data, identify
+                meaningful patterns, and present insights through
+                data visualization.
+            </p>
+
+            <span class="tag">Data Analytics</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Data Visualization</span>
+            <span class="tag">Funnel Analysis</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Projects -->
 <section id="projects">
-    <h2>Projects</h2>
 
-    <div class="project">
-        <h3>HR Journal Funnel Analysis</h3>
-        <p>
-            A data analytics project focused on analyzing HR funnel
-            data and understanding recruitment-related insights.
-        </p>
-        <p><b>Tools:</b> Python, Data Analytics</p>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="cards">
+
+
+        <!-- Smart Bus Pass -->
+        <div class="card">
+
+            <h3>Smart Bus Pass</h3>
+
+            <p>
+                Developed a Smart Bus Pass application designed to
+                provide a convenient digital solution for managing
+                bus pass information.
+            </p>
+
+            <p>
+                The application was developed using Flutter to create
+                the user interface and application functionality.
+            </p>
+
+            <p><strong>Technical Tools:</strong></p>
+
+            <span class="tag">Flutter flow</span>
+            <span class="tag">Dart</span>
+            <span class="tag">Mobile Application Development</span>
+            <span class="tag">UI/UX</span>
+
+        </div>
+
+
+        <!-- User Journal Funnel -->
+        <div class="card">
+
+            <h3>User Journal Funnel Analysis</h3>
+
+            <p>
+                A Data Analytics project focused on analyzing user
+                journey and funnel data to understand user behaviour
+                and identify important stages in the user journey.
+            </p>
+
+            <p>
+                Used data visualization techniques to transform the
+                analyzed data into meaningful insights and understand
+                user conversion patterns.
+            </p>
+
+            <p><strong>Tools Used:</strong></p>
+
+            <span class="tag">Power BI</span>
+            <span class="tag">Data Analytics</span>
+            <span class="tag">Data Visualization</span>
+            <span class="tag">Funnel Analysis</span>
+
+        </div>
+
     </div>
 
-    <div class="project">
-        <h3>Python Projects</h3>
-        <p>
-            A collection of Python projects created to improve
-            programming and problem-solving skills.
-        </p>
-        <p><b>Tools:</b> Python</p>
-    </div>
 </section>
 
+
+<!-- Certificates -->
+<section id="certificates">
+
+    <h2 class="section-title">Certificates & Simulations</h2>
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>Microsoft Azure AI</h3>
+
+            <p>
+                Co-Creator and Practitioner
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>NIELIT</h3>
+
+            <p>
+                Python for Beginners
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Deloitte</h3>
+
+            <p>
+                Data Analytics Job Simulation
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Tata</h3>
+
+            <p>
+                Generative AI-Powered Data Analytics
+                Job Simulation
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Education -->
 <section id="education">
-    <h2>Education</h2>
 
-    <div class="project">
-        <h3>B.E. Electronics and Communication Engineering</h3>
-        <p>Currently pursuing my degree in ECE.</p>
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-box">
+
+        <h3>SNS College of Technology</h3>
+
+        <p>
+            <strong>Degree:</strong>
+            Bachelor of Engineering (B.E.)
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            Electronics and Communication Engineering (ECE)
+        </p>
+
+        <p>
+            <strong>Year:</strong>
+            Third Year
+        </p>
+
     </div>
+
 </section>
 
+
+<!-- Contact -->
 <section id="contact">
-    <h2>Contact Me</h2>
 
-    <p>Email: Your email here</p>
-    <p>LinkedIn: Your LinkedIn profile</p>
-    <p>GitHub: Your GitHub profile</p>
+    <h2 class="section-title">Let's Connect</h2>
+
+    <div class="contact">
+
+        <p>
+            📧 Email:
+            <a href="mailto:luckshar30@gmail.com">
+                luckshar30@gmail.com
+            </a>
+        </p>
+
+        <p>
+            💼 LinkedIn:
+            <a href="https://www.linkedin.com/in/lucksharajan"
+               target="_blank">
+                linkedin.com/in/lucksharajan
+            </a>
+        </p>
+
+        <p>
+            💻 GitHub:
+            <a href="https://github.com/lucksha30/"
+               target="_blank">
+                github.com/lucksha30
+            </a>
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn"
+               href="mailto:luckshar30@gmail.com">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
 
+
+<!-- Footer -->
 <footer>
-    <p>© 2026 Lucksha R | Personal Portfolio</p>
+
+    <p>
+        © 2026 Lucksha | ECE Student & Aspiring Data Engineer
+    </p>
+
 </footer>
 
 </body>
